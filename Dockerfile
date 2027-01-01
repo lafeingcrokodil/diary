@@ -3,7 +3,7 @@
 # Base images are pinned by digest, so that builds are reproducible.
 
 # Build the front end.
-FROM node:26.12.0-trixie-slim@sha256:e556a144463cc8dc53afe8de6d2fa0db5c132fd39ffa232c17641bd40df2bf11 AS web
+FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS web
 WORKDIR /src/web
 COPY web/package.json web/pnpm-lock.yaml web/pnpm-workspace.yaml web/.npmrc ./
 # Install the pnpm version from the packageManager field in package.json.
@@ -13,7 +13,7 @@ COPY web/ ./
 RUN pnpm build
 
 # Build the server, with the front end embedded.
-FROM golang:1.27.3-trixie@sha256:c65ecfe613b539ac74c62a4c3b2c27e8f8a6076384c8f27e8a3c0f3be17cc385 AS server
+FROM golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28 AS server
 WORKDIR /src
 COPY go.* ./
 RUN go mod download
